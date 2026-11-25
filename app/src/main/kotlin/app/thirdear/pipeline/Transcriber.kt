@@ -47,8 +47,17 @@ class Transcriber(private val context: Context) {
         private val PREFERRED = listOf(OSTT_PACKAGE, "$OSTT_PACKAGE.validation", "dev.notune.transcribe")
     }
 
-    /** [busy]: the provider was in use or dropped us; worth retrying. [noSpeech]: ran, found no words. */
-    class Failed(message: String, val busy: Boolean = false, val noSpeech: Boolean = false, cause: Throwable? = null) : Exception(message, cause)
+    /**
+     * [busy]: the provider was in use or dropped us; worth retrying. [noSpeech]: ran, found no words.
+     * [refused]: Android refused the provider the audio (ERROR_INSUFFICIENT_PERMISSIONS), see [isOstt].
+     */
+    class Failed(
+        message: String,
+        val busy: Boolean = false,
+        val noSpeech: Boolean = false,
+        val refused: Boolean = false,
+        cause: Throwable? = null,
+    ) : Exception(message, cause)
 
     enum class Contract { FILE, CALLER_AUDIO }
 
@@ -62,6 +71,14 @@ class Transcriber(private val context: Context) {
 
     /** Whether Offline Speech to Text (or a build of it) is installed; another recognizer, such as the system one, will not transcribe a file. */
     fun osttInstalled(): Boolean = providers().any { it.packageName in PREFERRED }
+
+    /**
+     * Offline Speech to Text (app.offlinespeechtotext) takes the session on the caller's behalf, so
+     * Android's RECORD_AUDIO check passes while Third Ear runs in the background. Other recognizers,
+     * including the original Offline Voice Input (dev.notune.transcribe), fail that check with
+     * ERROR_INSUFFICIENT_PERMISSIONS unless they are the phone's system voice recognizer.
+     */
+    fun isOstt(component: ComponentName): Boolean = component.packageName.startsWith(OSTT_PACKAGE)
 
     /** [flattened]: the user's choice; null or gone picks the best one found. */
     fun resolve(flattened: String?): ComponentName? {
@@ -138,7 +155,16 @@ class Transcriber(private val context: Context) {
                     }
 
                     override fun onError(error: Int) {
-                        finish(Result.failure(Failed(errorName(error), busy = error in BUSY, noSpeech = error == SpeechRecognizer.ERROR_NO_MATCH)))
+                        finish(
+                            Result.failure(
+                                Failed(
+                                    errorName(error),
+                                    busy = error in BUSY,
+                                    noSpeech = error == SpeechRecognizer.ERROR_NO_MATCH,
+                                    refused = error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS,
+                                ),
+                            ),
+                        )
                     }
                 })
                 val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
@@ -186,7 +212,7 @@ class Transcriber(private val context: Context) {
         SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "speech timeout"
         SpeechRecognizer.ERROR_AUDIO -> "audio error (the transcription app may be busy)"
         SpeechRecognizer.ERROR_CLIENT -> "client error (the transcription app could not read the file)"
-        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "insufficient permissions (open Third Ear once)"
+        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "the transcription app was refused the audio"
         SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> "the transcription app is busy"
         SpeechRecognizer.ERROR_SERVER, SpeechRecognizer.ERROR_SERVER_DISCONNECTED -> "the transcription app disconnected"
         SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE, SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED -> "no speech model installed in the transcription app"

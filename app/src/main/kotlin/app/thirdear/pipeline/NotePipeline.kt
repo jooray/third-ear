@@ -188,7 +188,8 @@ class NotePipeline(private val context: Context, private val store: NoteStore = 
         var note = start
         val component = transcriber.resolve(context.config.transcriber)
         if (component == null) {
-            return note.copy(transcriptError = context.getString(R.string.te_error_no_transcriber)).also { store.put(it) }
+            return note.copy(transcriptError = context.getString(R.string.te_error_no_transcriber), transcriptNeedsOstt = !transcriber.osttInstalled())
+                .also { store.put(it) }
         }
         note = step(note, NoteStep.TRANSCRIBING)
         val uri = FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.provider", audio)
@@ -204,7 +205,7 @@ class NotePipeline(private val context: Context, private val store: NoteStore = 
                 transcriber.transcribe(uri, component, note.durationMs).also { note = step(note, NoteStep.TRANSCRIBING) }
             }
             store.transcriptFile(note.id).writeText(text)
-            note = note.copy(transcript = true, transcriptError = null)
+            note = note.copy(transcript = true, transcriptError = null, transcriptNeedsOstt = false)
             store.put(note)
             if (context.config.saveTranscriptFiles && note.savedUri != null) {
                 runCatching { export(store.transcriptFile(note.id), note.baseName + ".txt", "text/plain") }
@@ -212,11 +213,25 @@ class NotePipeline(private val context: Context, private val store: NoteStore = 
             }
             note
         } catch (t: Throwable) {
-            val why = (t as? Transcriber.Failed)?.let { if (it.noSpeech) context.getString(if (transcriber.osttInstalled()) R.string.te_error_no_speech else R.string.te_error_no_speech_no_ostt) else it.message }
-                ?: t.message ?: t.javaClass.simpleName
-            note.copy(transcriptError = why).also { store.put(it) }
+            val failed = t as? Transcriber.Failed
+            // the fix is installing OSTT: no speech with no OSTT on the phone, or another recognizer refused
+            val needsOstt = failed != null && !transcriber.isOstt(component) &&
+                ((failed.noSpeech && !transcriber.osttInstalled()) || failed.refused)
+            val why = failed?.let {
+                when {
+                    it.noSpeech -> context.getString(if (transcriber.osttInstalled()) R.string.te_error_no_speech else R.string.te_error_no_speech_no_ostt)
+                    it.refused && !transcriber.isOstt(component) -> context.getString(R.string.te_error_refused_other, appLabel(component.packageName))
+                    it.refused -> context.getString(R.string.te_error_refused_ostt)
+                    else -> it.message
+                }
+            } ?: t.message ?: t.javaClass.simpleName
+            note.copy(transcriptError = why, transcriptNeedsOstt = needsOstt).also { store.put(it) }
         }
     }
+
+    private fun appLabel(pkg: String): String = runCatching {
+        context.packageManager.let { it.getApplicationLabel(it.getApplicationInfo(pkg, 0)).toString() }
+    }.getOrDefault(pkg)
 
     private suspend fun deliver(start: Note, plan: ActionPlan, audio: File, transcript: String?) {
         var note = start

@@ -1,0 +1,3 @@
+# Third Ear (next release)
+
+- **A clear reason when the transcription app is refused.** With a recognizer other than Offline Speech to Text (for example the original Offline Voice Input), Android refuses it the audio when it transcribes for Third Ear, unless it is the phone's voice recognizer. The line then sent the recording instead of the transcript and said "insufficient permissions (open Third Ear once)", which pointed the wrong way. It now names the app that was refused and recommends Offline Speech to Text, and the recording has a button that opens it on Zapstore. The same button appears when no speech was recognised because Offline Speech to Text is not installed.

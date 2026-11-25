@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.Check
@@ -582,6 +583,9 @@ private fun LastPlate(host: MainActivity, notes: List<Note>, lines: List<Line>) 
             )
             n.transcriptError?.let {
                 Text(context.getString(R.string.te_transcript_failed, it), style = TeType.small, color = p.faultInk, modifier = Modifier.padding(top = 2.dp))
+                if (n.transcriptNeedsOstt) {
+                    PlainButton(stringResource(R.string.te_get_ostt), { context.openOsttPage() }, icon = Icons.AutoMirrored.Outlined.OpenInNew)
+                }
             }
             PipelineStrip(n, Modifier.padding(top = 10.dp, end = 4.dp))
             if (transcript != null) {

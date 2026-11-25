@@ -115,6 +115,8 @@
     <string name="te_error_no_transcriber">žiadna aplikácia na prepis (nainštaluj Offline Speech to Text)</string>
     <string name="te_error_no_speech">nerozpoznala sa žiadna reč</string>
     <string name="te_error_no_speech_no_ostt">nerozpoznala sa žiadna reč. Na prepis nainštaluj Offline Speech to Text (zadarmo, na Zapstore)</string>
+    <string name="te_error_refused_other">%s nesmie prepisovať pre Third Ear (Android to dovolí len systémovému rozpoznávaču reči). Nainštaluj Offline Speech to Text (zadarmo, na Zapstore) a vyber ho v nastaveniach</string>
+    <string name="te_error_refused_ostt">Android odmietol Offline Speech to Text prístup k zvuku. Aktualizuj Offline Speech to Text a povoľ mu mikrofón</string>
     <string name="te_error_no_webhook">nie je zadaná URL webhooku (alebo nepotvrdené čisté http)</string>
     <string name="te_error_no_group">nie je vybraná skupina vo White Noise</string>
     <string name="te_error_background_start">Android spustí mikrofón, len keď je Third Ear otvorený. Otvor Third Ear a skús znova.</string>

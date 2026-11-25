@@ -34,6 +34,8 @@ data class Note(
     val savedName: String? = null,
     val transcript: Boolean = false,
     val transcriptError: String? = null,
+    /** The transcript error is fixed by installing Offline Speech to Text: the board links to it. */
+    val transcriptNeedsOstt: Boolean = false,
     val state: NoteState = NoteState.RECORDING,
     val step: NoteStep? = null,
     val error: String? = null,
@@ -47,6 +49,7 @@ data class Note(
         .put("container", container.name).put("baseName", baseName).put("durationMs", durationMs)
         .putOpt("mic", mic).putOpt("savedUri", savedUri).putOpt("savedName", savedName)
         .put("transcript", transcript).putOpt("transcriptError", transcriptError)
+        .put("transcriptNeedsOstt", transcriptNeedsOstt)
         .put("state", state.name).putOpt("step", step?.name).putOpt("error", error).put("recovered", recovered)
 
     companion object {
@@ -62,6 +65,7 @@ data class Note(
             savedName = o.optStringOrNull("savedName"),
             transcript = o.optBoolean("transcript"),
             transcriptError = o.optStringOrNull("transcriptError"),
+            transcriptNeedsOstt = o.optBoolean("transcriptNeedsOstt"),
             state = enumOr(o.optString("state"), NoteState.FAILED),
             step = o.optStringOrNull("step")?.let { s -> NoteStep.entries.firstOrNull { it.name == s } },
             error = o.optStringOrNull("error"),

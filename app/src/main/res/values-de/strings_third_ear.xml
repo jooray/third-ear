@@ -113,6 +113,8 @@
     <string name="te_error_no_transcriber">keine Transkriptions-App (installiere Offline Speech to Text)</string>
     <string name="te_error_no_speech">keine Sprache erkannt</string>
     <string name="te_error_no_speech_no_ostt">keine Sprache erkannt. Installiere Offline Speech to Text (kostenlos, im Zapstore) für Transkripte</string>
+    <string name="te_error_refused_other">%s darf nicht für Third Ear transkribieren (Android erlaubt das nur der Spracherkennung des Systems). Installiere Offline Speech to Text (kostenlos, im Zapstore) und wähle es in den Einstellungen</string>
+    <string name="te_error_refused_ostt">Android hat Offline Speech to Text den Ton verweigert. Aktualisiere Offline Speech to Text und erlaube ihm das Mikrofon</string>
     <string name="te_error_no_webhook">keine Webhook-URL eingestellt (oder einfaches http nicht bestätigt)</string>
     <string name="te_error_no_group">keine White-Noise-Gruppe gewählt</string>
     <string name="te_error_background_start">Android startet das Mikrofon nur, solange Third Ear geöffnet ist. Öffne Third Ear und versuche es erneut.</string>
