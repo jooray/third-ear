@@ -2,6 +2,11 @@ package app.thirdear.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -140,21 +145,28 @@ fun ThirdEarApp(host: MainActivity, recordToResult: Boolean) {
             content(Modifier.weight(1f).fillMaxHeight())
         }
     } else {
+        // The keyboard rises over the bottom bar, and the screens make room for it with imePadding.
+        // Their content already ends above the bar, so the bar (with the navigation inset under it)
+        // is taken off the keyboard inset; otherwise a gap as tall as the bar stays above the keyboard.
+        val density = LocalDensity.current
+        var barHeight by remember { mutableStateOf(0.dp) }
         Column(Modifier.fillMaxSize().background(p.face)) {
-            content(Modifier.weight(1f))
-            Rule()
-            NavigationBar(containerColor = p.plate, tonalElevation = 0.dp) {
-                nav.forEach { item ->
-                    NavigationBarItem(
-                        selected = shown == item.dest,
-                        onClick = { dest = item.dest },
-                        icon = { NavIcon(item, if (item.dest == badged) unread else 0) },
-                        label = { Text(stringResource(item.label), style = TeType.small) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = p.ink, selectedTextColor = p.ink, indicatorColor = p.plateHi,
-                            unselectedIconColor = p.inkMuted, unselectedTextColor = p.inkMuted,
-                        ),
-                    )
+            content(Modifier.weight(1f).consumeWindowInsets(PaddingValues(bottom = barHeight)))
+            Column(Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } }) {
+                Rule()
+                NavigationBar(containerColor = p.plate, tonalElevation = 0.dp) {
+                    nav.forEach { item ->
+                        NavigationBarItem(
+                            selected = shown == item.dest,
+                            onClick = { dest = item.dest },
+                            icon = { NavIcon(item, if (item.dest == badged) unread else 0) },
+                            label = { Text(stringResource(item.label), style = TeType.small) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = p.ink, selectedTextColor = p.ink, indicatorColor = p.plateHi,
+                                unselectedIconColor = p.inkMuted, unselectedTextColor = p.inkMuted,
+                            ),
+                        )
+                    }
                 }
             }
         }
