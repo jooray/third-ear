@@ -19,6 +19,15 @@ class GroupSettingsStore(private val prefs: SharedPreferences) {
     fun put(groupId: String, settings: GroupSettings) {
         prefs.edit().putString(groupId, settings.toJson().toString()).apply()
     }
+
+    /** The groups that have settings of their own. */
+    fun ids(): Set<String> = prefs.all.keys
+
+    /** Hands [old]'s settings to [new] (a group's successor after a ReInit); [new]'s own win. */
+    fun move(old: String, new: String) {
+        val value = prefs.getString(old, null) ?: return
+        prefs.edit().apply { if (!prefs.contains(new)) putString(new, value) }.remove(old).apply()
+    }
 }
 
 /** One incoming message as the in-app list and the notifications show it. */
@@ -96,6 +105,15 @@ class IncomingStore(private val root: File) {
     }
 
     fun get(id: String): IncomingMessage? = load().firstOrNull { it.id == id }
+
+    fun groupIds(): Set<String> = load().map { it.groupId }.toSet()
+
+    /** Files [old]'s messages under [new] (a group's successor after a ReInit). */
+    @Synchronized
+    fun moveGroup(old: String, new: String) {
+        val list = load()
+        if (list.any { it.groupId == old }) save(list.map { if (it.groupId == old) it.copy(groupId = new) else it })
+    }
 
     fun unread(groupId: String): List<IncomingMessage> = load().filter { it.groupId == groupId && !it.read && it.ignoredBy == null }
 

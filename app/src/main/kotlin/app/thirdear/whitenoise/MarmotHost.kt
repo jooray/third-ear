@@ -115,6 +115,7 @@ object MarmotHost {
     private var marmot: Marmot? = null
     private var account: String? = null
     private var accountHex: String? = null
+    private var appContext: Context? = null
     private var events: Job? = null
     private var nativeReady = false
 
@@ -160,12 +161,14 @@ object MarmotHost {
                 val m = opened!!
                 m.start()
                 marmot = m
+                appContext = context.applicationContext
                 val acct = ensureAccount(m, context.config.whiteNoiseName ?: DEFAULT_NAME)
                 account = acct.label
                 accountHex = acct.accountIdHex
                 npub.value = m.npub(acct.accountIdHex)
                 profileName.value = runCatching { m.userProfile(acct.accountIdHex) }.getOrNull()?.let { it.displayName ?: it.name }
                 refreshGroups()
+                followReinits(m, acct.label)
                 events = scope.launch { pump(m) }
                 phase.value = Phase.READY
                 Log.i(TAG, "ready as ${npub.value}")
@@ -404,10 +407,16 @@ object MarmotHost {
             is MarmotEventFfi.MessageReceived -> onMessage(m, e.received.message)
             is MarmotEventFfi.GroupStateUpdated -> {
                 refreshGroups()
+                account?.let { followReinits(m, it) }
                 account?.takeIf { leavingIds.value.isNotEmpty() }?.let { settleBlockedLeaves(m, it) }
             }
 
-            is MarmotEventFfi.GroupJoined, is MarmotEventFfi.WelcomeDeliveryPending,
+            is MarmotEventFfi.GroupJoined -> {
+                refreshGroups()
+                account?.let { followReinits(m, it) }
+            }
+
+            is MarmotEventFfi.WelcomeDeliveryPending,
             is MarmotEventFfi.ProjectionUpdated -> refreshGroups()
 
             is MarmotEventFfi.AccountError -> Log.w(TAG, "account error")
@@ -428,6 +437,18 @@ object MarmotHost {
         val at = msg.recordedAt.toLong().let { if (it > MILLIS_THRESHOLD) it else it * 1000 }
         val name = msg.senderDisplayName ?: runCatching { m.displayName(msg.sender) }.getOrNull()
         onIncoming?.invoke(Incoming(msg.groupIdHex, msg.messageIdHex, msg.sender, name, readable(m, msg.plaintext), media, at))
+    }
+
+    /** Moves Third Ear's per-group state to the successor of a group MDK re-initialised ([GroupMoves]). */
+    private suspend fun followReinits(m: Marmot, acct: String) {
+        val ctx = appContext ?: return
+        val listed = groups.value.map { it.id }.toSet()
+        GroupMoves.successors(GroupMoves.knownIds(ctx), listed) { old ->
+            runCatching { m.groupDetails(acct, old).group.groupIdHex }.getOrNull()
+        }.forEach { (old, new) ->
+            Log.i(TAG, "group ${old.take(8)} continues as ${new.take(8)} (ReInit): moving its settings, messages and lines")
+            GroupMoves.move(ctx, old, new)
+        }
     }
 
     fun refreshGroups() {
