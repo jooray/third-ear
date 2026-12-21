@@ -168,13 +168,13 @@ object MarmotHost {
                 npub.value = m.npub(acct.accountIdHex)
                 profileName.value = runCatching { m.userProfile(acct.accountIdHex) }.getOrNull()?.let { it.displayName ?: it.name }
                 refreshGroups()
-                followReinits(m, acct.label)
                 events = scope.launch { pump(m) }
                 phase.value = Phase.READY
                 Log.i(TAG, "ready as ${npub.value}")
                 val label = acct.label
                 scope.launch { ensureKeyPackage(context.applicationContext, m, label) }
                 scope.launch { findPendingLeaves(m, label) }
+                scope.launch { followReinits(m, label); logExternalTreeInvites(m, label) }
             } catch (t: Throwable) {
                 phase.value = Phase.FAILED
                 // some MarmotKit errors carry an empty message: name the error rather than show nothing
@@ -407,13 +407,13 @@ object MarmotHost {
             is MarmotEventFfi.MessageReceived -> onMessage(m, e.received.message)
             is MarmotEventFfi.GroupStateUpdated -> {
                 refreshGroups()
-                account?.let { followReinits(m, it) }
                 account?.takeIf { leavingIds.value.isNotEmpty() }?.let { settleBlockedLeaves(m, it) }
             }
 
+            // a ReInit successor arrives as a join
             is MarmotEventFfi.GroupJoined -> {
                 refreshGroups()
-                account?.let { followReinits(m, it) }
+                account?.let { a -> scope.launch { followReinits(m, a) } }
             }
 
             is MarmotEventFfi.WelcomeDeliveryPending,
@@ -439,16 +439,32 @@ object MarmotHost {
         onIncoming?.invoke(Incoming(msg.groupIdHex, msg.messageIdHex, msg.sender, name, readable(m, msg.plaintext), media, at))
     }
 
-    /** Moves Third Ear's per-group state to the successor of a group MDK re-initialised ([GroupMoves]). */
+    /** Ids [followReinits] asked about that had no successor; not asked again in this process. */
+    private val noSuccessor = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    /**
+     * Moves Third Ear's per-group state to the successor of a group MDK re-initialised ([GroupMoves]).
+     * Runs off the event loop and after READY: groupDetails can wait behind MDK's startup sync.
+     */
     private suspend fun followReinits(m: Marmot, acct: String) {
         val ctx = appContext ?: return
-        val listed = groups.value.map { it.id }.toSet()
+        val listed = groups.value.map { it.id }.toSet() + noSuccessor
         GroupMoves.successors(GroupMoves.knownIds(ctx), listed) { old ->
             runCatching { m.groupDetails(acct, old).group.groupIdHex }.getOrNull()
+                .also { if (it == null || it == old) noSuccessor += old }
         }.forEach { (old, new) ->
             Log.i(TAG, "group ${old.take(8)} continues as ${new.take(8)} (ReInit): moving its settings, messages and lines")
             GroupMoves.move(ctx, old, new)
         }
+    }
+
+    /**
+     * Invites whose ratchet tree is hosted outside White Noise's media servers wait for consent
+     * (MarmotKit 0.24); Third Ear has no screen for them yet, so they are at least logged.
+     */
+    private suspend fun logExternalTreeInvites(m: Marmot, acct: String) {
+        val n = runCatching { m.pendingExternalTreeInvites(acct).size }.getOrNull() ?: return
+        if (n > 0) Log.w(TAG, "$n invite(s) wait for consent to fetch their group from an outside server; not shown in Third Ear")
     }
 
     fun refreshGroups() {

@@ -74,6 +74,8 @@ class IncomingStore(private val root: File) {
 
     companion object {
         const val KEEP = 50
+        /** One lock for every instance: callers make a new store each time, all on one index file. */
+        private val lock = Any()
         private val state = MutableStateFlow<List<IncomingMessage>>(emptyList())
         val messages: StateFlow<List<IncomingMessage>> get() = state
     }
@@ -82,25 +84,22 @@ class IncomingStore(private val root: File) {
 
     fun audioFile(messageId: String, n: Int, ext: String) = File(root, "${messageId.take(16)}-$n.$ext")
 
-    @Synchronized
-    fun load(): List<IncomingMessage> {
+    fun load(): List<IncomingMessage> = synchronized(lock) {
         val list = runCatching {
             val a = JSONArray(index.readText())
             (0 until a.length()).map { IncomingMessage.fromJson(a.getJSONObject(it)) }
         }.getOrDefault(emptyList())
         state.value = list
-        return list
+        list
     }
 
-    @Synchronized
-    fun add(m: IncomingMessage) {
+    fun add(m: IncomingMessage) = synchronized(lock) {
         val list = (listOf(m) + load().filterNot { it.id == m.id }).sortedByDescending { it.at }
         list.drop(KEEP).forEach { old -> old.audio.forEach { File(it).delete() } }
         save(list.take(KEEP))
     }
 
-    @Synchronized
-    fun markRead(ids: Collection<String>) {
+    fun markRead(ids: Collection<String>) = synchronized(lock) {
         save(load().map { if (it.id in ids) it.copy(read = true) else it })
     }
 
@@ -109,10 +108,10 @@ class IncomingStore(private val root: File) {
     fun groupIds(): Set<String> = load().map { it.groupId }.toSet()
 
     /** Files [old]'s messages under [new] (a group's successor after a ReInit). */
-    @Synchronized
-    fun moveGroup(old: String, new: String) {
+    fun moveGroup(old: String, new: String) = synchronized(lock) {
         val list = load()
         if (list.any { it.groupId == old }) save(list.map { if (it.groupId == old) it.copy(groupId = new) else it })
+        Unit
     }
 
     fun unread(groupId: String): List<IncomingMessage> = load().filter { it.groupId == groupId && !it.read && it.ignoredBy == null }
