@@ -106,7 +106,7 @@ object WhiteNoise {
                 runCatching {
                     val ext = ref.fileName.substringAfterLast('.', "m4a").take(5)
                     val f = store.audioFile(m.messageId, i, ext)
-                    f.writeBytes(MarmotHost.download(m.groupId, ref))
+                    f.writeBytes(MarmotHost.download(m.groupId, m.messageId, ref))
                     files += f.path
                 }.onFailure { Log.w(TAG, "download failed: ${it.message}") }
             }
@@ -169,7 +169,7 @@ object WhiteNoise {
         return m.audio.mapIndexedNotNull { i, ref ->
             val f = File(dir, "${m.id.take(16)}-$i.${ref.fileName.substringAfterLast('.', "m4a").take(5)}")
             if (!f.exists()) {
-                runCatching { File(f.path + ".part").apply { writeBytes(MarmotHost.download(groupId, ref)) }.renameTo(f) }
+                runCatching { File(f.path + ".part").apply { writeBytes(MarmotHost.download(groupId, m.id, ref)) }.renameTo(f) }
                     .onFailure { Log.w(TAG, "download failed: ${it.message}") }
             }
             f.takeIf { it.exists() }

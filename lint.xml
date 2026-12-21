@@ -32,4 +32,10 @@
     <issue id="GradleDependency" severity="warning" />
     <issue id="Overdraw" severity="warning" />
     <issue id="ExtraTranslation" severity="warning" />
+    <!-- MarmotKit's generated binding (app/src/marmotkit, fetched by tools/marmotkit/fetch.sh) is
+         over lint's 2.5 MB per-file limit since 0.24; lint reports that as LintError and cannot
+         check the file anyway. Scoped to that directory, so a real lint crash elsewhere still fails. -->
+    <issue id="LintError">
+        <ignore path="**/src/marmotkit/**" />
+    </issue>
 </lint>
