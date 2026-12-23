@@ -100,7 +100,10 @@ class WhiteNoiseService : Service() {
             ACTION_STOP -> {
                 scope.launch {
                     MarmotHost.stop()
-                    stopSelf()
+                    // closing the runtime takes a while: White Noise may have been turned on again
+                    // meanwhile, and stopping the service then would leave it running with nobody
+                    // taking its messages
+                    if (config.whiteNoiseEnabled) MarmotHost.start(this@WhiteNoiseService) else stopSelf(startId)
                 }
                 return START_NOT_STICKY
             }
