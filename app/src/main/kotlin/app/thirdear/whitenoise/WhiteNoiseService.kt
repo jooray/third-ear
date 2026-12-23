@@ -103,7 +103,7 @@ class WhiteNoiseService : Service() {
                     // closing the runtime takes a while: White Noise may have been turned on again
                     // meanwhile, and stopping the service then would leave it running with nobody
                     // taking its messages
-                    if (config.whiteNoiseEnabled) MarmotHost.start(this@WhiteNoiseService) else stopSelf(startId)
+                    if (config.whiteNoiseEnabled) startRuntime() else stopSelf(startId)
                 }
                 return START_NOT_STICKY
             }
@@ -137,18 +137,20 @@ class WhiteNoiseService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        scope.launch {
-            // a first start can fail (seen right after a fresh launch) where turning White Noise off
-            // and on again works: try again a few times before leaving it failed
-            for (wait in START_RETRIES_MS) {
-                delay(wait)
-                if (!config.whiteNoiseEnabled) return@launch
-                if (MarmotHost.phase.value == MarmotHost.Phase.READY) return@launch
-                MarmotHost.start(this@WhiteNoiseService)
-                if (MarmotHost.phase.value == MarmotHost.Phase.READY) return@launch
-            }
-        }
+        scope.launch { startRuntime() }
         return START_STICKY
+    }
+
+    /**
+     * A first start can fail (seen right after a fresh launch) where turning White Noise off
+     * and on again works: try again a few times before leaving it failed.
+     */
+    private suspend fun startRuntime() {
+        for (wait in START_RETRIES_MS) {
+            delay(wait)
+            if (!config.whiteNoiseEnabled || MarmotHost.phase.value == MarmotHost.Phase.READY) return
+            MarmotHost.start(this)
+        }
     }
 
     override fun onDestroy() {
