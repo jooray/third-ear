@@ -25,51 +25,65 @@ enum class Container(val extension: String, val mime: String) {
  * Turns a recording's working file into the playable file. One code path for a normal stop and
  * for a recording whose process died: the journal is read to its last complete frame and muxed.
  * MP3 needs no container (LAME's frames are the file).
+ *
+ * The file is written beside [out] and renamed when it is complete: the pipeline takes an existing
+ * file for a finished one and then drops the journal, so a half-written container (the process
+ * killed while finalising, a full disk) must never appear under the final name.
  */
 object Finaliser {
 
     class Result(val file: File, val durationMs: Long, val frames: Long)
 
     fun finalise(journal: File, out: File, container: Container, muxerFactory: (File, Container) -> Muxer = ::AndroidMuxer): Result {
+        if (container == Container.MP3 && journal == out) return Result(out, Mp3Duration.estimate(out), 0)
+        val part = File(out.path + ".part")
+        try {
+            val result = write(journal, part, container, muxerFactory)
+            if (!part.renameTo(out)) error("could not write ${out.name}")
+            return Result(out, result.durationMs, result.frames)
+        } finally {
+            part.delete()
+        }
+    }
+
+    private fun write(journal: File, out: File, container: Container, muxerFactory: (File, Container) -> Muxer): Result {
+        out.delete()
         if (container == Container.MP3) {
-            if (journal != out) journal.copyTo(out, overwrite = true)
+            journal.copyTo(out)
             return Result(out, Mp3Duration.estimate(out), 0)
         }
-        out.delete()
         var muxer: Muxer? = null
         var track = -1
         var started = false
         var lastPts = 0L
         var firstPts = -1L
         var sampleRate = 0
-        val frames = FrameJournal.read(
-            journal,
-            onFormat = { format ->
-                if (muxer == null) {
-                    sampleRate = format.sampleRate
-                    muxer = muxerFactory(out, container).also { m ->
-                        track = m.addTrack(format)
-                        m.start()
+        val frames = try {
+            FrameJournal.read(
+                journal,
+                onFormat = { format ->
+                    if (muxer == null) {
+                        sampleRate = format.sampleRate
+                        muxer = muxerFactory(out, container)
+                        track = muxer!!.addTrack(format)
+                        muxer!!.start()
                         started = true
                     }
-                }
-            },
-            onSample = { s ->
-                val m = muxer ?: return@read
-                if (s.data.isEmpty()) return@read
-                // a crash can leave pts out of order only at the tail; the muxer rejects that
-                if (s.ptsUs < lastPts) return@read
-                if (firstPts < 0) firstPts = s.ptsUs
-                m.write(track, s.data, s.ptsUs, s.flags)
-                lastPts = s.ptsUs
-            },
-        )
-        val m = muxer ?: error("the recording has no audio")
-        try {
-            if (started) m.stop()
+                },
+                onSample = { s ->
+                    val m = muxer ?: return@read
+                    if (s.data.isEmpty()) return@read
+                    // a crash can leave pts out of order only at the tail; the muxer rejects that
+                    if (s.ptsUs < lastPts) return@read
+                    if (firstPts < 0) firstPts = s.ptsUs
+                    m.write(track, s.data, s.ptsUs, s.flags)
+                    lastPts = s.ptsUs
+                },
+            ).also { if (started) muxer!!.stop() }
         } finally {
-            m.release()
+            muxer?.release()
         }
+        if (muxer == null) error("the recording has no audio")
         // one AAC frame is 1024 samples; good enough for the list until the file is scanned
         val frameMs = if (sampleRate > 0) 1024_000L / sampleRate else 0
         return Result(out, (lastPts - maxOf(firstPts, 0)) / 1000 + frameMs, frames)

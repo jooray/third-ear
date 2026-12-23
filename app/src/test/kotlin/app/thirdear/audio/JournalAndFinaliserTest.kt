@@ -5,6 +5,7 @@ import java.io.RandomAccessFile
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -84,7 +85,7 @@ class JournalAndFinaliserTest {
         val f = writeJournal(tmp.newFile("c.tej"), 100)
         val mux = FakeMuxer()
         val out = File(tmp.root, "out.m4a")
-        val r = Finaliser.finalise(f, out, Container.MPEG_4) { _, _ -> mux }
+        val r = Finaliser.finalise(f, out, Container.MPEG_4) { f, _ -> mux.also { f.writeText("file") } }
         assertEquals(format, mux.format)
         assertEquals(100, mux.samples.size)
         assertTrue(mux.started && mux.stopped && mux.released)
@@ -98,7 +99,7 @@ class JournalAndFinaliserTest {
         val f = writeJournal(tmp.newFile("d.tej"), 30)
         RandomAccessFile(f, "rw").use { it.setLength(it.length() - 3) }
         val mux = FakeMuxer()
-        Finaliser.finalise(f, File(tmp.root, "d.m4a"), Container.MPEG_4) { _, _ -> mux }
+        Finaliser.finalise(f, File(tmp.root, "d.m4a"), Container.MPEG_4) { f, _ -> mux.also { f.writeText("file") } }
         assertEquals(29, mux.samples.size)
         assertTrue(mux.stopped)
     }
@@ -113,7 +114,7 @@ class JournalAndFinaliserTest {
             w.sample(byteArrayOf(3), 0, 1, 10_000, 0)
         }
         val mux = FakeMuxer()
-        Finaliser.finalise(f, File(tmp.root, "e.m4a"), Container.MPEG_4) { _, _ -> mux }
+        Finaliser.finalise(f, File(tmp.root, "e.m4a"), Container.MPEG_4) { f, _ -> mux.also { f.writeText("file") } }
         assertEquals(listOf(0L, 20_000L), mux.samples.map { it.first })
     }
 
@@ -136,5 +137,23 @@ class JournalAndFinaliserTest {
         val r = Finaliser.finalise(f, out, Container.MP3)
         assertEquals(1000L, r.durationMs)
         assertEquals(16_000L, out.length())
+    }
+
+    @Test
+    fun `a finalising that breaks off leaves no file under the final name, and the journal can be finalised again`() {
+        val f = writeJournal(tmp.newFile("h.tej"), 10)
+        val out = File(tmp.root, "h.m4a")
+        val mux = FakeMuxer()
+        val full = object : Muxer by mux {
+            override fun write(track: Int, data: ByteArray, ptsUs: Long, flags: Int) = error("no space left on device")
+        }
+        assertFailsWith<IllegalStateException> {
+            Finaliser.finalise(f, out, Container.MPEG_4) { file, _ -> full.also { file.writeText("half") } }
+        }
+        // the pipeline takes an existing file for the finished recording and deletes the journal
+        assertFalse(out.exists())
+        assertTrue(mux.released)
+        Finaliser.finalise(f, out, Container.MPEG_4) { file, _ -> FakeMuxer().also { file.writeText("whole") } }
+        assertEquals("whole", out.readText())
     }
 }
