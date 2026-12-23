@@ -9,13 +9,19 @@
 <meta property="og:title" content="Third Ear: the voice recorder for the space age">
 <meta property="og:description" content="The most modern voice recorder for Android. Free and open source. Records from the phone, Bluetooth headsets, LE Audio hearing aids and the car, transcribes on the device, works with White Noise and Android Auto.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/recorder.png">
-<link rel="alternate" hreflang="en" href="./">
-<link rel="alternate" hreflang="sk" href="sk/">
-<link rel="alternate" hreflang="cs" href="cs/">
-<link rel="alternate" hreflang="de" href="de/">
-<link rel="alternate" hreflang="es" href="es/">
-<link rel="alternate" hreflang="x-default" href="./">
+<meta property="og:url" content="https://cypherpunk.today/third-ear/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://cypherpunk.today/third-ear/img/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cypherpunk.today/third-ear/">
+<link rel="alternate" hreflang="en" href="https://cypherpunk.today/third-ear/">
+<link rel="alternate" hreflang="sk" href="https://cypherpunk.today/third-ear/sk/">
+<link rel="alternate" hreflang="cs" href="https://cypherpunk.today/third-ear/cs/">
+<link rel="alternate" hreflang="de" href="https://cypherpunk.today/third-ear/de/">
+<link rel="alternate" hreflang="es" href="https://cypherpunk.today/third-ear/es/">
+<link rel="alternate" hreflang="x-default" href="https://cypherpunk.today/third-ear/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72"%3E %3Crect x="18" y="18" width="72" height="72" rx="16" fill="#16130F"/%3E %3Cpath fill="#2A251F" stroke="#4A4337" stroke-width="1.5" d="M28,27 h52 a4,4 0 0 1 4,4 v50 h-60 v-50 a4,4 0 0 1 4,-4 z"/%3E %3Crect x="30" y="33" width="20" height="11" rx="1.5" fill="#C8321E"/%3E %3Ccircle cx="74" cy="38.5" r="9" fill="#F7F4EA" fill-opacity="0.2"/%3E %3Ccircle cx="74" cy="38.5" r="6.5" fill="#4A4337"/%3E %3Ccircle cx="74" cy="38.5" r="5" fill="#F7F4EA"/%3E %3Crect x="31" y="51" width="31.5" height="3" rx="1.5" fill="#EDE8DA"/%3E %3Crect x="24" y="67" width="60" height="14" fill="#E6E0CE"/%3E %3Cpath fill="#B4AD9B" d="M43,67 h1 v14 h-1 z M63,67 h1 v14 h-1 z"/%3E %3Cpath fill="#1E1A14" d="M28,72.5 h11 v3 h-11 z M48,72.5 h11 v3 h-11 z M68,72.5 h12 v3 h-12 z"/%3E %3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +47,7 @@
   <ul class="badges"><li>Free</li><li>Open source (GPLv3)</li><li>No account, no analytics</li><li>Android 12+</li></ul>
   <p class="cta"><a class="btn primary" href="#get">Get Third Ear</a> <a class="btn" href="https://github.com/jooray/third-ear">Source code</a></p>
  </div>
- <div class="hero-shot"><img class="shot hero-img" src="img/recorder.webp" width="720" height="1616" alt="Third Ear Board: six lines (Ask Hermes, Family, Transcript to clipboard, Meeting notes, Log to n8n, Save), each with a coloured code, a lamp and a printed strip saying what it does" loading="lazy" decoding="async"></div>
+ <div class="hero-shot"><img class="shot hero-img" src="img/recorder.webp" width="720" height="1616" alt="Third Ear Board: six lines (Ask Hermes, Family, Transcript to clipboard, Meeting notes, Log to n8n, Save), each with a coloured code, a lamp and a printed strip saying what it does" decoding="async"></div>
 </section>
 
 <section id="actions" class="wrap stack">
@@ -66,7 +72,7 @@
   <p>Typing to an agent on a phone is slow, and the voice modes of apps want you to look at the screen. Third Ear turns any agent into someone you talk to while walking, driving or cooking: one tap (or a Quick Settings tile, the widget, the car screen) records, the phone transcribes, and the words go to the agent.</p>
   <ul class="list"><li>Through White Noise: put Third Ear and the agent in one encrypted group. <a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a> joins White Noise groups through the MDK connector. The answer comes back and is read aloud or played, in your headset or hearing aids.</li><li>Through HTTPS: post the transcript or the audio to the agent's webhook, to n8n or to your own server.</li><li>Every agent, or every kind of request, gets its own button: “Ask Hermes”, “Add to my notes”, “Log to n8n”.</li></ul>
   <p>The agent's echo of your transcript is skipped by the 🎙️ ignore entry, so you hear only the answer.</p>
-  <p class="note">Agents behind the MDK connector must allow Third Ear's npub (<code>--allow-welcomer</code> or <code>--allow-user</code>).</p>
+  <p class="note">Agents behind the MDK connector must allow Third Ear's npub (<code>--allow-welcomer</code> or <code>--allow-user</code>). In a group with more people, Third Ear can mention the agent in every message, for agents that answer only when mentioned.</p>
  </div>
 </section>
 

@@ -7,6 +7,7 @@ a{color:var(--link);text-underline-offset:.18em}
 img{max-width:100%;height:auto;display:block}
 code{background:var(--bg2);padding:.1em .35em;border-radius:3px;font-size:.92em;overflow-wrap:anywhere}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+:where(section).wrap{padding-top:28px;padding-bottom:28px}
 .narrow{max-width:760px}
 .skip{position:absolute;left:-999px;top:0;background:var(--acc);color:var(--accfg);padding:.5rem 1rem;z-index:10}
 .skip:focus{left:8px;top:8px}
@@ -42,7 +43,6 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--link);outline-offset:
 .shot{border-radius:18px;border:1px solid var(--line);width:100%;height:auto;background:var(--card)}
 .hero-shot{max-width:320px;margin:0 auto}
 .hero-img{border-color:var(--line)}
-section{padding-top:28px;padding-bottom:28px}
 .band{background:var(--bg2);padding-top:56px;padding-bottom:56px;margin:28px 0}
 .split{display:grid;gap:32px;align-items:start;padding-top:44px;padding-bottom:44px}
 .stack{padding-top:44px;padding-bottom:44px}
@@ -60,6 +60,7 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:.6rem}
 .art img{border-radius:6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px 22px}
 .ostt{border-top:6px solid var(--blue)}
+.card>:first-child{margin-top:0}
 .grid2{display:grid;gap:20px}
 .get{text-align:center;padding-top:56px;padding-bottom:64px}
 .get .cta{justify-content:center}
