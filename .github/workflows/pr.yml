@@ -1,13 +1,31 @@
 name: PR
 
+# Fossify's shared PR workflow cannot build this app: it does not fetch MarmotKit.
 on:
-    pull_request:
-        branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
-  pull-requests: read
+
+concurrency:
+  group: pr-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-    call-pr-workflow:
-        uses: FossifyOrg/.github/.github/workflows/pr.yml@main
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Fetch MarmotKit
+        run: tools/marmotkit/fetch.sh
+      - name: Unit tests and lint
+        run: ./gradlew --no-daemon --continue :app:testFossDebugUnitTest :app:lintFossDebug
