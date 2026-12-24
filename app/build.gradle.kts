@@ -173,6 +173,13 @@ dependencies {
     implementation("net.java.dev.jna:jna:5.19.1@aar")
     implementation("com.google.zxing:core:3.5.4")
     implementation("androidx.car.app:app:1.4.0")
+    // not used directly: versions without known vulnerabilities for what the libraries above bring in
+    constraints {
+        implementation("com.google.guava:guava:33.7.2-android") { because("androidx.car.app asks for 31.1, CVE-2026-102554") }
+        implementation("com.googlecode.ez-vcard:ez-vcard:0.12.3") {
+            because("Fossify Commons asks for 0.12.2, which brings vulnerable freemarker, jackson-core and jsoup")
+        }
+    }
     detektPlugins(libs.compose.detekt)
 
     testImplementation("junit:junit:4.13.2")
