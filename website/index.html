@@ -43,7 +43,7 @@
  <div class="hero-text">
   <h1>The voice recorder for the space age</h1>
   <p class="lead">The most modern voice recorder for Android, and a third ear for everything you would otherwise forget to write down. It records from your phone, a Bluetooth headset, LE Audio hearing aids or your car. The transcript is made on the phone, and the result (transcript or audio) goes wherever the button you tapped says: phone storage, the clipboard, a White Noise (Marmot) group or an HTTPS request.</p>
-  <p class="lead">And it is the best way to talk to your AI agents, <a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a> included. Tap, speak, and the agent gets your words; its answer is read back into your ears.</p>
+  <p class="lead">You can talk to your AI agents with it too, <a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a> included. Tap, speak, and the agent gets your words; its answer is read back into your ears.</p>
   <ul class="badges"><li>Free</li><li>Open source (GPLv3)</li><li>No account, no analytics</li><li>Android 12+</li></ul>
   <p class="cta"><a class="btn primary" href="#get">Get Third Ear</a> <a class="btn" href="https://github.com/jooray/third-ear">Source code</a></p>
  </div>
@@ -53,7 +53,7 @@
 <section id="actions" class="wrap stack">
  <div class="copy">
   <h2>A button for every destination, like a small mission control</h2>
-  <p>Most recorders have one record button and a lot of hope. Third Ear has the buttons you define: a name and what happens afterwards.</p>
+  <p>Most recorders have one record button. Third Ear has the buttons you define: a name and what happens afterwards.</p>
   <ul class="list"><li>Save the recording only</li><li>Copy the transcript to the clipboard</li><li>Share the file or the text</li><li>Send audio, transcript or both to a White Noise group</li><li>Post to a webhook: n8n, Home Assistant, your own server</li></ul>
   <p>Tap one and recording starts. While you record, every button turns into "Stop → name" and says what it will do, so you can still pick a different destination at the moment you stop. Afterwards a notification shows each step (saving, transcribing, waiting for the transcription app, sending) and can speak it too, for example "Saved, transcribing."</p>
   <p>Every line on the Board has its own cord colour, a short code and a lamp, so you read the state of everything at a glance:</p>
@@ -68,8 +68,8 @@
 
 <section id="agents" class="wrap">
  <div class="card">
-  <h2>The best way to talk to your agents</h2>
-  <p>Typing to an agent on a phone is slow, and the voice modes of apps want you to look at the screen. Third Ear turns any agent into someone you talk to while walking, driving or cooking: one tap (or a Quick Settings tile, the widget, the car screen) records, the phone transcribes, and the words go to the agent.</p>
+  <h2>Talk to your AI agents</h2>
+  <p>Typing to an agent on a phone is slow, and the voice modes of apps want you to look at the screen. With Third Ear you can talk to an agent while walking, driving or cooking: one tap (or a Quick Settings tile, the widget, the car screen) records, the phone transcribes, and the words go to the agent.</p>
   <ul class="list"><li>Through White Noise: put Third Ear and the agent in one encrypted group. <a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a> joins White Noise groups through the MDK connector. The answer comes back and is read aloud or played, in your headset or hearing aids.</li><li>Through HTTPS: post the transcript or the audio to the agent's webhook, to n8n or to your own server.</li><li>Every agent, or every kind of request, gets its own button: “Ask Hermes”, “Add to my notes”, “Log to n8n”.</li></ul>
   <p>The agent's echo of your transcript is skipped by the 🎙️ ignore entry, so you hear only the answer.</p>
   <p class="note">Agents behind the MDK connector must allow Third Ear's npub (<code>--allow-welcomer</code> or <code>--allow-user</code>). In a group with more people, Third Ear can mention the agent in every message, for agents that answer only when mentioned.</p>
@@ -81,7 +81,7 @@
   <div class="copy">
    <h2>Bluetooth microphones that actually pick up</h2>
    <p>Android hands a Bluetooth microphone only to apps that behave like a phone call, so Third Ear behaves like one. It does the routing for you, and you can record from headsets, LE Audio hearing aids and the hands-free microphone in your car.</p>
-   <ul class="list"><li>It waits for LE Audio to start ("Waiting for the Bluetooth microphone…", typically 1.7 to 3.5 seconds).</li><li>When the microphone really delivers sound, a spoken "go ahead" tells you to start talking.</li><li>The source button on the recording screen shows which microphone is actually recording.</li><li>If the Bluetooth microphone does not come up or disconnects, Third Ear falls back to the phone microphone once, with an audible cue.</li><li>You can switch microphones in the middle of a recording. It continues in the same file.</li></ul>
+   <ul class="list"><li>It waits for LE Audio to start ("Waiting for the Bluetooth microphone…", typically 1.7 to 3.5 seconds).</li><li>When sound arrives from the microphone, a spoken "go ahead" tells you to start talking.</li><li>The source button on the recording screen shows which microphone is recording.</li><li>If the Bluetooth microphone does not come up or disconnects, Third Ear falls back to the phone microphone once, with an audible cue.</li><li>You can switch microphones in the middle of a recording. It continues in the same file.</li></ul>
    <p class="note">Verified on a Pixel with LE Audio hearing aids.</p>
   </div>
   <div class="art"><img src="img/hero-art.webp" width="1024" height="1024" alt="Illustration: a hearing aid, a car and a phone connected by switchboard cords in red, green, blue and yellow, with a lit white lamp and an amber one" loading="lazy" decoding="async"></div>
@@ -91,7 +91,7 @@
 <section id="ostt" class="wrap">
  <div class="card ostt">
   <h2>Works best with Offline Speech to Text</h2>
-  <p>Third Ear has no speech engine of its own. It hands the finished file to Offline Speech to Text (OSTT), a free app that transcribes on the device, offline. Think of OSTT as the brain behind the ears. This runs in the background, and a locked screen is fine.</p>
+  <p>Third Ear has no speech engine of its own. It hands the finished file to Offline Speech to Text (OSTT), a free app that transcribes on the device, offline. This runs in the background, and a locked screen is fine.</p>
   <ul class="list"><li>If OSTT is busy (say its keyboard is dictating), Third Ear waits and retries for about 10 minutes.</li><li>Transcripts are saved as .txt files next to the recording, and you can copy them.</li></ul>
   <p><a class="btn primary" href="https://zapstore.dev/apps/app.offlinespeechtotext">Get Offline Speech to Text on Zapstore</a></p>
   <p class="note">Speak more than one language? See the <a href="https://cypherpunk.today/droneboard/dictation/#languages">OSTT setup guide</a>: the Cadence V2 model with auto-detect limited to your languages works best.</p>
@@ -132,7 +132,7 @@
   <ul class="list"><li>Keeps recording with the screen off and the phone locked until you stop it.</li><li>Crash-safe: if the app is killed, what was recorded is recovered and saved on the next launch. At most the last second is lost.</li><li>A silence watchdog warns you when the microphone delivers digital silence, for example because the mic switch is off or another app holds it.</li><li>Formats: AAC (.m4a), Opus (.ogg) and MP3.</li></ul>
  </div>
  <div class="card">
-  <h3 class="sub">Everywhere you are</h3>
+  <h3 class="sub">Tiles, widget and shortcuts</h3>
   <p>Three Quick Settings tiles, each bound to one of your actions, a home-screen widget, and app shortcuts: long-press the icon, or bind any line to a button or an automation (Key Mapper, Tasker). The Third Ear screens are in English, Slovak, Czech, German and Spanish.</p>
   <h2 class="h2b">Free, open source, private</h2>
   <p>Third Ear is free software under the GPLv3. There is no account and no analytics. Transcription happens on your phone, not on some server in orbit.</p>
@@ -143,7 +143,7 @@
 <section id="geek" class="wrap">
  <div class="card">
   <h2>For the geeks: recording from Bluetooth is surprisingly hard</h2>
-  <p>On Android, a Bluetooth microphone is a phone-call microphone. An app that simply picks it as the input records from the phone's own microphone instead, without any error. Most voice recorders get this wrong.</p>
+  <p>On Android, a Bluetooth microphone is a phone-call microphone. An app that simply picks it as the input records from the phone's own microphone instead, with no error message. Most voice recorders get this wrong.</p>
   <p>Even done right, the headset's microphone takes 2.5 to 3 seconds to come up after recording starts, and some LE Audio hearing aids deliver nothing but digital silence unless something plays into them at the same time. Third Ear routes the call microphone, waits for the first real sound, tells you when to speak, and falls back to the phone microphone with an audible cue.</p>
   <p>We wrote down everything we learned, with code, so other apps can get it right too: <a href="https://github.com/jooray/android-bluetooth-microphone">Recording from a Bluetooth microphone on Android</a>. It also works as a skill for coding agents, and it covers transcription on the phone with Offline Speech to Text.</p>
  </div>
@@ -159,7 +159,7 @@
 
 <section id="get" class="wrap get">
  <h2>Get Third Ear</h2>
- <p>Ready for launch? Get Third Ear on Zapstore, or download the APK from the GitHub release. It needs Android 12 or newer.</p>
+ <p>Get Third Ear on Zapstore, or download the APK from the GitHub release. It needs Android 12 or newer.</p>
  <p class="cta"><a class="btn primary" href="https://zapstore.dev/apps/app.thirdear">Get it on Zapstore</a>
  <a class="btn" href="https://github.com/jooray/third-ear/releases/latest">Download the APK</a>
  <a class="btn" href="https://github.com/jooray/third-ear">Source on GitHub</a></p>

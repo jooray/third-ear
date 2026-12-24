@@ -43,7 +43,7 @@
  <div class="hero-text">
   <h1>Das Diktiergerät fürs Weltraumzeitalter</h1>
   <p class="lead">Das modernste Diktiergerät für Android und ein drittes Ohr für alles, was du sonst vergessen würdest aufzuschreiben. Es nimmt mit dem Handy auf, mit einem Bluetooth-Headset, mit LE-Audio-Hörgeräten oder im Auto. Das Transkript entsteht auf dem Handy, und das Ergebnis (Transkript oder Audio) geht dorthin, wo die Taste hinführt, auf die du getippt hast: in den Telefonspeicher, in die Zwischenablage, in eine White-Noise-Gruppe (Marmot) oder als HTTPS-Anfrage.</p>
-  <p class="lead">Und es ist der beste Weg, mit deinen KI-Agenten zu sprechen, <a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a> eingeschlossen. Tippen, sprechen, der Agent bekommt deine Worte, und seine Antwort wird dir ins Ohr vorgelesen.</p>
+  <p class="lead">Du kannst damit auch mit deinen KI-Agenten sprechen, <a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a> eingeschlossen. Tippen, sprechen, der Agent bekommt deine Worte, und seine Antwort wird dir ins Ohr vorgelesen.</p>
   <ul class="badges"><li>Kostenlos</li><li>Open Source (GPLv3)</li><li>Kein Konto, keine Analyse</li><li>Android 12+</li></ul>
   <p class="cta"><a class="btn primary" href="#get">Third Ear holen</a> <a class="btn" href="https://github.com/jooray/third-ear">Quellcode</a></p>
  </div>
@@ -53,7 +53,7 @@
 <section id="actions" class="wrap stack">
  <div class="copy">
   <h2>Eine Taste für jedes Ziel, wie eine kleine Bodenstation</h2>
-  <p>Die meisten Rekorder haben eine Aufnahmetaste und viel Hoffnung. Third Ear hat die Tasten, die du selbst festlegst: ein Name und das, was danach passiert.</p>
+  <p>Die meisten Rekorder haben eine Aufnahmetaste. Third Ear hat die Tasten, die du selbst festlegst: ein Name und das, was danach passiert.</p>
   <ul class="list"><li>nur die Aufnahme speichern</li><li>das Transkript in die Zwischenablage kopieren</li><li>die Datei oder den Text teilen</li><li>Audio, Transkript oder beides an eine White-Noise-Gruppe senden</li><li>an einen Webhook senden (n8n, Home Assistant, dein eigener Server)</li></ul>
   <p>Tippe auf eine Taste, und die Aufnahme startet. Während der Aufnahme wird jede Taste zu „Stopp → Name“ und sagt, was sie tun wird. So kannst du das Ziel im Moment des Stoppens noch ändern. Danach zeigt eine Benachrichtigung jeden Schritt (speichern, transkribieren, auf die Transkriptions-App warten, senden) und spricht ihn auf Wunsch auch aus, zum Beispiel „Gespeichert, wird transkribiert.“</p>
   <p>Jede Leitung auf der Tafel hat ihre eigene Kabelfarbe, einen kurzen Code und eine Lampe, so liest du den Zustand von allem mit einem Blick:</p>
@@ -68,8 +68,8 @@
 
 <section id="agents" class="wrap">
  <div class="card">
-  <h2>Der beste Weg, mit deinen Agenten zu sprechen</h2>
-  <p>Einem Agenten auf dem Handy zu tippen ist langsam, und die Sprachmodi der Apps wollen, dass du auf den Bildschirm schaust. Third Ear macht aus jedem Agenten jemanden, mit dem du beim Gehen, Fahren oder Kochen sprichst: ein Tipp (oder eine Schnelleinstellungs-Kachel, das Widget, der Bildschirm im Auto) nimmt auf, das Handy transkribiert, und die Worte gehen an den Agenten.</p>
+  <h2>Mit deinen KI-Agenten sprechen</h2>
+  <p>Einem Agenten auf dem Handy zu tippen ist langsam, und die Sprachmodi der Apps wollen, dass du auf den Bildschirm schaust. Mit Third Ear sprichst du beim Gehen, Fahren oder Kochen mit einem Agenten: ein Tipp (oder eine Schnelleinstellungs-Kachel, das Widget, der Bildschirm im Auto) nimmt auf, das Handy transkribiert, und die Worte gehen an den Agenten.</p>
   <ul class="list"><li>Über White Noise: Packe Third Ear und den Agenten in eine verschlüsselte Gruppe. <a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a> tritt White-Noise-Gruppen über den MDK-Connector bei. Die Antwort kommt zurück und wird vorgelesen oder abgespielt, im Headset oder in den Hörgeräten.</li><li>Über HTTPS: Schicke das Transkript oder das Audio an den Webhook des Agenten, an n8n oder an deinen eigenen Server.</li><li>Jeder Agent oder jede Art von Anfrage bekommt eine eigene Taste: „Frag Hermes“, „In meine Notizen“, „Nach n8n“.</li></ul>
   <p>Das Echo deines Transkripts vom Agenten überspringt der Ignorier-Eintrag 🎙️, du hörst also nur die Antwort.</p>
   <p class="note">Agenten hinter dem MDK-Connector müssen den npub von Third Ear zulassen (<code>--allow-welcomer</code> oder <code>--allow-user</code>). In einer Gruppe mit mehreren Leuten kann Third Ear den Agenten in jeder Nachricht erwähnen, für Agenten, die nur auf Erwähnungen antworten.</p>
@@ -81,7 +81,7 @@
   <div class="copy">
    <h2>Bluetooth-Mikrofone, die sich wirklich melden</h2>
    <p>Android gibt ein Bluetooth-Mikrofon nur an Apps, die sich wie ein Telefonat verhalten, also verhält sich Third Ear wie eines. Das Routing übernimmt es für dich. So kannst du mit Headsets, LE-Audio-Hörgeräten und der Freisprechanlage im Auto aufnehmen.</p>
-   <ul class="list"><li>Es wartet, bis LE Audio gestartet ist („Warte auf das Bluetooth-Mikrofon…“, meist 1,7 bis 3,5 Sekunden).</li><li>Sobald das Mikrofon wirklich Ton liefert, sagt eine Stimme, dass du loslegen kannst.</li><li>Die Quellentaste auf dem Aufnahmebildschirm zeigt, welches Mikrofon tatsächlich aufnimmt.</li><li>Wenn das Bluetooth-Mikrofon nicht startet oder die Verbindung abbricht, wechselt Third Ear einmal zum Handy-Mikrofon, mit hörbarem Signal.</li><li>Du kannst das Mikrofon mitten in der Aufnahme wechseln. Sie läuft in derselben Datei weiter.</li></ul>
+   <ul class="list"><li>Es wartet, bis LE Audio gestartet ist („Warte auf das Bluetooth-Mikrofon…“, meist 1,7 bis 3,5 Sekunden).</li><li>Sobald Ton vom Mikrofon kommt, sagt eine Stimme, dass du loslegen kannst.</li><li>Die Quellentaste auf dem Aufnahmebildschirm zeigt, welches Mikrofon gerade aufnimmt.</li><li>Wenn das Bluetooth-Mikrofon nicht startet oder die Verbindung abbricht, wechselt Third Ear einmal zum Handy-Mikrofon, mit hörbarem Signal.</li><li>Du kannst das Mikrofon mitten in der Aufnahme wechseln. Sie läuft in derselben Datei weiter.</li></ul>
    <p class="note">Getestet auf einem Pixel mit LE-Audio-Hörgeräten.</p>
   </div>
   <div class="art"><img src="../img/hero-art.webp" width="1024" height="1024" alt="Illustration: ein Hörgerät, ein Auto und ein Handy, verbunden durch Vermittlungskabel in Rot, Grün, Blau und Gelb, mit einer leuchtenden weißen und einer bernsteinfarbenen Lampe" loading="lazy" decoding="async"></div>
@@ -91,7 +91,7 @@
 <section id="ostt" class="wrap">
  <div class="card ostt">
   <h2>Am besten mit Offline Speech to Text</h2>
-  <p>Third Ear bringt keine eigene Spracherkennung mit. Es übergibt die fertige Datei an Offline Speech to Text (OSTT), eine kostenlose App, die direkt auf dem Gerät und ohne Internet transkribiert. OSTT ist sozusagen das Gehirn hinter den Ohren. Das läuft im Hintergrund, ein gesperrter Bildschirm stört nicht.</p>
+  <p>Third Ear bringt keine eigene Spracherkennung mit. Es übergibt die fertige Datei an Offline Speech to Text (OSTT), eine kostenlose App, die direkt auf dem Gerät und ohne Internet transkribiert. Das läuft im Hintergrund, ein gesperrter Bildschirm stört nicht.</p>
   <ul class="list"><li>Ist OSTT gerade beschäftigt (etwa weil die Tastatur diktiert), wartet Third Ear und versucht es etwa 10 Minuten lang erneut.</li><li>Transkripte werden als .txt-Dateien neben der Aufnahme gespeichert, und du kannst sie kopieren.</li></ul>
   <p><a class="btn primary" href="https://zapstore.dev/apps/app.offlinespeechtotext">Offline Speech to Text im Zapstore holen</a></p>
   <p class="note">Du sprichst mehrere Sprachen? In der <a href="https://cypherpunk.today/droneboard/de/dictation/#languages">OSTT-Anleitung</a> steht, wie es am besten klappt: mit dem Modell Cadence V2 und einer automatischen Erkennung, die auf deine Sprachen beschränkt ist.</p>
@@ -132,7 +132,7 @@
   <ul class="list"><li>Nimmt bei ausgeschaltetem Bildschirm und gesperrtem Handy weiter auf, bis du stoppst.</li><li>Absturzsicher: Wird die App beendet, wird das Aufgenommene beim nächsten Start wiederhergestellt und gespeichert. Höchstens die letzte Sekunde geht verloren.</li><li>Ein Stille-Wächter warnt dich, wenn das Mikrofon digitale Stille liefert, etwa weil der Mikrofonschalter aus ist oder eine andere App es belegt.</li><li>Formate: AAC (.m4a), Opus (.ogg) und MP3.</li></ul>
  </div>
  <div class="card">
-  <h3 class="sub">Überall griffbereit</h3>
+  <h3 class="sub">Kacheln, Widget und Verknüpfungen</h3>
   <p>Drei Schnelleinstellungs-Kacheln, jede an eine deiner Aktionen gebunden, ein Widget für den Startbildschirm und App-Verknüpfungen: halte das Symbol gedrückt, oder lege jede Leitung auf eine Taste oder eine Automatisierung (Key Mapper, Tasker). Die Bildschirme von Third Ear gibt es auf Englisch, Slowakisch, Tschechisch, Deutsch und Spanisch.</p>
   <h2 class="h2b">Kostenlos, Open Source, privat</h2>
   <p>Third Ear ist freie Software unter der GPLv3. Es gibt kein Konto und keine Analyse. Die Transkription läuft auf deinem Handy, nicht auf irgendeinem Server im Orbit.</p>
@@ -159,7 +159,7 @@
 
 <section id="get" class="wrap get">
  <h2>Third Ear holen</h2>
- <p>Bereit zum Start? Hol dir Third Ear im Zapstore oder lade die APK aus dem GitHub-Release. Voraussetzung ist Android 12 oder neuer.</p>
+ <p>Hol dir Third Ear im Zapstore oder lade die APK aus dem GitHub-Release. Voraussetzung ist Android 12 oder neuer.</p>
  <p class="cta"><a class="btn primary" href="https://zapstore.dev/apps/app.thirdear">Im Zapstore holen</a>
  <a class="btn" href="https://github.com/jooray/third-ear/releases/latest">APK herunterladen</a>
  <a class="btn" href="https://github.com/jooray/third-ear">Quellcode auf GitHub</a></p>

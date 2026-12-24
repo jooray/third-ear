@@ -43,7 +43,7 @@
  <div class="hero-text">
   <h1>Diktafón pre kozmický vek</h1>
   <p class="lead">Najmodernejší diktafón pre Android a tretie ucho na všetko, čo by si inak zabudol zapísať. Nahráva z telefónu, Bluetooth slúchadiel, načúvacích aparátov s LE Audio aj z auta. Prepis vznikne v telefóne a výsledok (prepis alebo zvuk) pôjde tam, kam hovorí tlačidlo, na ktoré si ťukol: do úložiska telefónu, do schránky, do skupiny White Noise (Marmot) alebo ako HTTPS požiadavka.</p>
-  <p class="lead">A je to najlepší spôsob, ako sa rozprávať so svojimi AI agentmi, vrátane <a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a>. Ťukneš, povieš, agent dostane tvoje slová a jeho odpoveď ti prečíta do uší.</p>
+  <p class="lead">Môžeš sa cez neho rozprávať aj so svojimi AI agentmi, vrátane <a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a>. Ťukneš, povieš, agent dostane tvoje slová a jeho odpoveď ti prečíta do uší.</p>
   <ul class="badges"><li>Zadarmo</li><li>Otvorený kód (GPLv3)</li><li>Bez účtu a analytiky</li><li>Android 12+</li></ul>
   <p class="cta"><a class="btn primary" href="#get">Získať Third Ear</a> <a class="btn" href="https://github.com/jooray/third-ear">Zdrojový kód</a></p>
  </div>
@@ -53,14 +53,14 @@
 <section id="actions" class="wrap stack">
  <div class="copy">
   <h2>Tlačidlo pre každý cieľ, ako v malom riadiacom stredisku</h2>
-  <p>Väčšina diktafónov má jedno tlačidlo nahrávania a veľa nádeje. Third Ear má tlačidlá, ktoré si nadefinuješ sám: názov a to, čo sa stane potom.</p>
+  <p>Väčšina diktafónov má jedno tlačidlo nahrávania. Third Ear má tlačidlá, ktoré si nadefinuješ sám: názov a to, čo sa stane potom.</p>
   <ul class="list"><li>iba uložiť nahrávku</li><li>skopírovať prepis do schránky</li><li>zdieľať súbor alebo text</li><li>poslať zvuk, prepis alebo oboje do skupiny vo White Noise</li><li>poslať na webhook (n8n, Home Assistant, vlastný server)</li></ul>
   <p>Ťukni na tlačidlo a nahrávanie sa začne. Počas nahrávania sa každé tlačidlo zmení na „Stop → názov“ a napíše, čo urobí, takže cieľ môžeš ešte zmeniť v okamihu zastavenia. Potom notifikácia ukazuje každý krok (ukladanie, prepis, čakanie na aplikáciu na prepis, odosielanie) a na želanie ho aj povie nahlas, napríklad „Uložené, prepisujem.“</p>
   <p>Každá linka na Paneli má vlastnú farbu šnúry, krátky kód a kontrolku, takže stav všetkého prečítaš jedným pohľadom:</p>
   <ul class="lamps"><li><i class="busy"></i>oranžová: prepisuje sa alebo odosiela</li><li><i class="reply"></i>biela: zo skupiny tejto linky čaká odpoveď</li><li><i class="fault"></i>červená: nedoručené; nahrávka je uložená a Skúsiť znova je na jedno ťuknutie</li></ul>
  </div>
  <div class="shots three">
-  <figure><img class="shot" src="../img/recording.webp" width="720" height="1616" alt="Obrazovka počas nahrávania: veľký časovač a linka, na ktorej nahrávka začala, ako jedno veľké tlačidlo „Stop →“, pod ním Pauza a ostatné linky zbalené" loading="lazy" decoding="async"><figcaption>Počas nahrávania je linka, na ktorej ste začali, jedno veľké tlačidlo Stop; ostatné linky sú zbalené pod ním.</figcaption></figure>
+  <figure><img class="shot" src="../img/recording.webp" width="720" height="1616" alt="Obrazovka počas nahrávania: veľký časovač a linka, na ktorej nahrávka začala, ako jedno veľké tlačidlo „Stop →“, pod ním Pauza a ostatné linky zbalené" loading="lazy" decoding="async"><figcaption>Počas nahrávania je linka, na ktorej si začal, jedno veľké tlačidlo Stop; ostatné linky sú zbalené pod ním.</figcaption></figure>
   <figure><img class="shot" src="../img/notification.webp" width="720" height="1616" alt="Notifikácia nahrávania vo farbe linky, s Pozastaviť a „Stop → Meeting notes“" loading="lazy" decoding="async"></figure>
   <figure><img class="shot" src="../img/action-editor.webp" width="720" height="1616" alt="Úprava linky: kláves tak, ako bude vyzerať, názov, kód linky, farba šnúry a cieľ" loading="lazy" decoding="async"></figure>
  </div>
@@ -68,8 +68,8 @@
 
 <section id="agents" class="wrap">
  <div class="card">
-  <h2>Najlepší spôsob, ako sa rozprávať so svojimi agentmi</h2>
-  <p>Písať agentovi na telefóne je pomalé a hlasové režimy aplikácií chcú, aby si pozeral na displej. Third Ear z akéhokoľvek agenta urobí niekoho, s kým sa rozprávaš pri chôdzi, za volantom alebo pri varení: jedno ťuknutie (alebo dlaždica rýchlych nastavení, widget, obrazovka v aute) nahráva, telefón prepíše a slová idú agentovi.</p>
+  <h2>Rozprávaj sa so svojimi AI agentmi</h2>
+  <p>Písať agentovi na telefóne je pomalé a hlasové režimy aplikácií chcú, aby si pozeral na displej. S Third Ear sa s agentom rozprávaš pri chôdzi, za volantom alebo pri varení: jedno ťuknutie (alebo dlaždica rýchlych nastavení, widget, obrazovka v aute) nahráva, telefón prepíše a slová idú agentovi.</p>
   <ul class="list"><li>Cez White Noise: daj Third Ear a agenta do jednej šifrovanej skupiny. <a href="https://github.com/NousResearch/hermes-agent">hermes-agent</a> sa do skupín White Noise pripája cez konektor MDK. Odpoveď sa vráti a prečíta sa alebo prehrá v slúchadlách či načúvacích aparátoch.</li><li>Cez HTTPS: pošli prepis alebo zvuk na webhook agenta, do n8n alebo na vlastný server.</li><li>Každý agent alebo každý druh požiadavky má vlastné tlačidlo: „Spýtaj sa Hermesa“, „Do poznámok“, „Zapíš do n8n“.</li></ul>
   <p>Ozvenu tvojho prepisu od agenta preskočí položka 🎙️ v zozname ignorovaných, takže počuješ len odpoveď.</p>
   <p class="note">Agenti za konektorom MDK musia povoliť npub aplikácie Third Ear (<code>--allow-welcomer</code> alebo <code>--allow-user</code>). V skupine s viacerými ľuďmi vie Third Ear agenta v každej správe spomenúť, čo sa hodí pre agentov, ktorí odpovedajú len na spomenutie.</p>
@@ -81,7 +81,7 @@
   <div class="copy">
    <h2>Bluetooth mikrofóny, ktoré sa naozaj ozvú</h2>
    <p>Android pustí Bluetooth mikrofón len k aplikáciám, ktoré sa správajú ako telefonát, a Third Ear sa tak správa. Smerovanie zvuku vybaví za teba, takže môžeš nahrávať zo slúchadiel, z načúvacích aparátov s LE Audio aj z handsfree mikrofónu v aute.</p>
-   <ul class="list"><li>Počká, kým sa LE Audio rozbehne („Čakám na Bluetooth mikrofón…“, zvyčajne 1,7 až 3,5 s).</li><li>Keď mikrofón naozaj dodáva zvuk, povie nahlas, že môžeš hovoriť.</li><li>Tlačidlo zdroja na obrazovke nahrávania ukáže, ktorý mikrofón práve nahráva.</li><li>Ak sa Bluetooth mikrofón nerozbehne alebo sa odpojí, Third Ear sa raz prepne na mikrofón telefónu a ozve sa zvukový signál.</li><li>Mikrofón môžeš prepnúť aj uprostred nahrávania. Pokračuje sa v tom istom súbore.</li></ul>
+   <ul class="list"><li>Počká, kým sa LE Audio rozbehne („Čakám na Bluetooth mikrofón…“, zvyčajne 1,7 až 3,5 s).</li><li>Keď z mikrofónu príde zvuk, povie nahlas, že môžeš hovoriť.</li><li>Tlačidlo zdroja na obrazovke nahrávania ukáže, ktorý mikrofón práve nahráva.</li><li>Ak sa Bluetooth mikrofón nerozbehne alebo sa odpojí, Third Ear sa raz prepne na mikrofón telefónu a ozve sa zvukový signál.</li><li>Mikrofón môžeš prepnúť aj uprostred nahrávania. Pokračuje sa v tom istom súbore.</li></ul>
    <p class="note">Overené na Pixeli s načúvacími aparátmi s LE Audio.</p>
   </div>
   <div class="art"><img src="../img/hero-art.webp" width="1024" height="1024" alt="Ilustrácia: načúvací aparát, auto a telefón prepojené šnúrami ústredne v červenej, zelenej, modrej a žltej, s rozsvietenou bielou a oranžovou kontrolkou" loading="lazy" decoding="async"></div>
@@ -91,7 +91,7 @@
 <section id="ostt" class="wrap">
  <div class="card ostt">
   <h2>Najlepšie funguje s Offline Speech to Text</h2>
-  <p>Third Ear nemá vlastný rozpoznávač reči. Hotový súbor odovzdá aplikácii Offline Speech to Text (OSTT), čo je bezplatná aplikácia, ktorá prepisuje v zariadení, offline. OSTT je taký mozog za ušami. Beží to na pozadí a zamknutá obrazovka nevadí.</p>
+  <p>Third Ear nemá vlastný rozpoznávač reči. Hotový súbor odovzdá aplikácii Offline Speech to Text (OSTT), čo je bezplatná aplikácia, ktorá prepisuje v zariadení, offline. Beží to na pozadí a zamknutá obrazovka nevadí.</p>
   <ul class="list"><li>Ak je OSTT práve zaneprázdnená (napríklad diktuje jej klávesnica), Third Ear počká a skúša to znova asi 10 minút.</li><li>Prepisy sa ukladajú ako súbory .txt vedľa nahrávky a môžeš ich kopírovať.</li></ul>
   <p><a class="btn primary" href="https://zapstore.dev/apps/app.offlinespeechtotext">Získať Offline Speech to Text na Zapstore</a></p>
   <p class="note">Hovoríš viacerými jazykmi? Pozri si <a href="https://cypherpunk.today/droneboard/sk/dictation/#languages">návod na nastavenie OSTT</a>: najlepšie funguje model Cadence V2 s automatickým rozpoznávaním obmedzeným na tvoje jazyky.</p>
@@ -118,7 +118,7 @@
   <p>Third Ear sa v Android Auto ukáže ako aplikácia na médiá. Tvoje linky sú zoznam a obrazovka Prehráva sa je obrazovka nahrávania. Ťukneš na linku a nahráva, ťukneš na ■ a nahrávka ide tam, kam ju linka posiela.</p>
   <div class="car-shots"><figure class="car"><img src="../img/car-lines.webp" width="850" height="480" alt="Android Auto: karta Nahrávať v Third Ear so zoznamom liniek Ask Hermes, Family a Transcript to clipboard, každá so svojou farbou a popisom, čo robí; vedľa karta Správy (1)" loading="lazy" decoding="async"><figcaption>Ťukni na linku a nahrávaš s ňou</figcaption></figure><figure class="car"><img src="../img/car-recording-media.webp" width="850" height="480" alt="Android Auto počas nahrávania: Recording · Family, Phone microphone, 0:04 a tri tlačidlá: pauza, štvorec na zastavenie a uloženie a krížik na zahodenie" loading="lazy" decoding="async"><figcaption>Nahrávanie: pauza, ■ zastaviť a uložiť, ✕ zahodiť</figcaption></figure><figure class="car"><img src="../img/car-stop-lines.webp" width="850" height="480" alt="Počas nahrávania sa z karty Nahrávať stane Stop → Ask Hermes, Stop → Family a Stop → Transcript to clipboard" loading="lazy" decoding="async"><figcaption>Šípka späť počas nahrávania: zastav na inej linke</figcaption></figure></div>
   <ul class="list"><li><b>Nahrávanie:</b> ťukni na linku. Otvorí sa Prehráva sa s tromi tlačidlami: pauza, <b>■</b> zastaviť a uložiť s touto linkou, <b>✕</b> zahodiť.</li><li><b>Rozmyslel si sa, kam to má ísť?</b> Počas nahrávania ťukni na šípku späť. V zozname je teraz „Stop → linka“, ťukni na tú, ktorú chceš.</li><li><b>Volant:</b> kým nahrávka beží, prehrať/pauza ju pozastaví a „ďalšia“ ju uloží. Potom tlačidlá zase patria hudobnej aplikácii.</li><li>Karta <b>Správy</b>: posledné správy z White Noise, ťuknutím ich prehráš. Nové správy prídu aj ako upozornenia v aute s Odpovedať a Označiť ako prečítané.</li><li>„Prehrať“ nahrávanie nikdy nespustí: ani keď sa auto pripojí a Android Auto pustí poslednú mediálnu aplikáciu, ani zo slúchadiel. Spustí ho len ťuknutie na linku.</li><li>Nahráva <b>mikrofónom telefónu</b>; riadok pod názvom ukazuje, ktorý mikrofón práve používa. Nechaj telefón tam, kde ťa počuje.</li></ul>
-  <h3 id="car-setup">Raz nastaviť</h3>
+  <h3 id="car-setup">Nastavenie, stačí raz</h3>
   <ol class="steps"><li>Po inštalácii raz otvor Third Ear na telefóne, aby mal priečinok a aby mu Android dovolil mikrofón.</li><li>Na telefóne otvor nastavenia Android Auto (Nastavenia → Pripojené zariadenia → Predvoľby pripojenia → Android Auto). Zroluj dole, desaťkrát ťukni na <b>Verzia</b> a povoľ režim pre vývojárov.</li><li>V ponuke ⋮ otvor <b>Nastavenia pre vývojárov</b> a zaškrtni <b>Neznáme zdroje</b>.</li><li>Pripoj sa k autu. Third Ear nájdeš medzi aplikáciami. Ak tam nie je, vynúť zastavenie Android Auto a pripoj sa znova, zoznam aplikácií si drží pre každé pripojenie. Cez <b>Prispôsobiť spúšťač</b> ho dáš dopredu.</li></ol>
   <h3>Prečo aplikácia na médiá?</h3>
   <p>Android Auto má dva druhy aplikácií, ktoré by to vedeli. <b>Aplikácie pre auto</b> postavené na Car App Library od Googlu si kreslia vlastné mriežky a obrazovky. <b>Aplikácie na médiá</b> dajú Android Auto zoznam a prehrávač a Android Auto ich nakreslí samo. Od Android Auto 17.x beží aplikácia pre auto len vtedy, keď ju nainštaloval Google Play: zo Zapstore, F-Droidu alebo stiahnutého APK ju odmietne s <code>Package DENIED; failed all other checks</code>, aj OsmAnd či Home Assistant, a prepínač Neznáme zdroje sa na aplikácie pre auto nevzťahuje. Na aplikácie na médiá áno. Preto Third Ear podáva nahrávanie ako médiá: linky sú „skladby“ a prehrávač je diktafón. Podrobnosti aj kód sú v <a href="https://github.com/jooray/third-ear/blob/main/docs/ANDROID-AUTO-PLAY-CHECK.md">článku o kontrole na Google Play</a>.</p>
@@ -132,7 +132,7 @@
   <ul class="list"><li>Nahráva ďalej s vypnutou obrazovkou a zamknutým telefónom, kým ju nezastavíš.</li><li>Odolné voči pádu: ak systém aplikáciu zabije, nahraté sa pri ďalšom spustení obnoví a uloží. Stratí sa najviac posledná sekunda.</li><li>Strážca ticha ťa upozorní, keď mikrofón dodáva digitálne ticho, napríklad pre vypnutý spínač mikrofónu alebo preto, že ho drží iná aplikácia.</li><li>Formáty: AAC (.m4a), Opus (.ogg) a MP3.</li></ul>
  </div>
  <div class="card">
-  <h3 class="sub">Po ruke všade</h3>
+  <h3 class="sub">Dlaždice, widget a skratky</h3>
   <p>Tri dlaždice rýchlych nastavení, každá viazaná na jednu z tvojich akcií, miniaplikácia na domovskej obrazovke a skratky: podrž ikonu, alebo naviaž ktorúkoľvek linku na tlačidlo či automatizáciu (Key Mapper, Tasker). Obrazovky Third Ear sú v angličtine, slovenčine, češtine, nemčine a španielčine.</p>
   <h2 class="h2b">Zadarmo, s otvoreným kódom a súkromne</h2>
   <p>Third Ear je slobodný softvér pod licenciou GPLv3. Nepotrebuje účet a nemá analytiku. Prepis sa robí v tvojom telefóne, nie na nejakom serveri na obežnej dráhe.</p>
@@ -143,7 +143,7 @@
 <section id="geek" class="wrap">
  <div class="card">
   <h2>Pre geekov: nahrávať z Bluetooth je prekvapivo ťažké</h2>
-  <p>Bluetooth mikrofón je na Androide mikrofón na telefonovanie. Aplikácia, ktorá si ho len vyberie ako vstup, nahráva namiesto neho z mikrofónu telefónu, a to bez jedinej chyby. Väčšina diktafónov to robí zle.</p>
+  <p>Bluetooth mikrofón je na Androide mikrofón na telefonovanie. Aplikácia, ktorá si ho len vyberie ako vstup, nahráva namiesto neho z mikrofónu telefónu, a to bez chybového hlásenia. Väčšina diktafónov to robí zle.</p>
   <p>Aj keď sa to robí správne, mikrofón v slúchadlách potrebuje po spustení nahrávania 2,5 až 3 sekundy, kým sa ozve, a niektoré načúvacie aparáty s LE Audio dávajú iba digitálne ticho, ak do nich zároveň nič nehrá. Third Ear nasmeruje mikrofón na hovory, počká na prvý skutočný zvuk, povie ti, kedy hovoriť, a keď treba, prepne na mikrofón telefónu so zvukovým signálom.</p>
   <p>Všetko, čo sme sa naučili, sme spísali aj s kódom, aby to aj iné aplikácie robili dobre: <a href="https://github.com/jooray/android-bluetooth-microphone">Recording from a Bluetooth microphone on Android</a> (po anglicky). Funguje aj ako skill pre programovacích agentov a pokrýva aj prepis v telefóne cez Offline Speech to Text.</p>
  </div>
@@ -159,7 +159,7 @@
 
 <section id="get" class="wrap get">
  <h2>Získať Third Ear</h2>
- <p>Pripravený na štart? Third Ear stiahneš zo Zapstore alebo ako APK z vydania na GitHube. Vyžaduje Android 12 alebo novší.</p>
+ <p>Third Ear stiahneš zo Zapstore alebo ako APK z vydania na GitHube. Vyžaduje Android 12 alebo novší.</p>
  <p class="cta"><a class="btn primary" href="https://zapstore.dev/apps/app.thirdear">Stiahnuť zo Zapstore</a>
  <a class="btn" href="https://github.com/jooray/third-ear/releases/latest">Stiahnuť APK</a>
  <a class="btn" href="https://github.com/jooray/third-ear">Zdroj na GitHube</a></p>
