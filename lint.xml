@@ -38,4 +38,8 @@
     <issue id="LintError">
         <ignore path="**/src/marmotkit/**" />
     </issue>
+    <!-- Voice search in the car ("play … on Third Ear") is left out on purpose: the media session is
+         a recorder with two buttons, there is nothing to search for or to play by name. -->
+    <issue id="MissingIntentFilterForMediaSearch" severity="ignore" />
+    <issue id="MissingOnPlayFromSearch" severity="ignore" />
 </lint>
