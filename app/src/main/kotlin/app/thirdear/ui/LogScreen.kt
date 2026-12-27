@@ -462,8 +462,7 @@ private fun ReplyList(list: List<IncomingMessage>, actions: List<app.thirdear.ac
 }
 
 private suspend fun play(context: android.content.Context, m: IncomingMessage, audio: Boolean, text: Boolean) {
-    WhiteNoise.play(context, m, audio, text)
-    runCatching { WhiteNoise.markRead(context, m.groupId, listOf(m.id)) }
+    if (WhiteNoise.play(context, m, audio, text)) runCatching { WhiteNoise.markRead(context, m.groupId, listOf(m.id)) }
 }
 
 @Composable

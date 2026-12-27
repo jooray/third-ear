@@ -209,6 +209,7 @@
     <string name="te_mark_read">Als gelesen markieren</string>
     <string name="te_play">Abspielen</string>
     <string name="te_read_aloud">Vorlesen</string>
+    <string name="te_read_failed">Die Nachricht konnte nicht vorgelesen werden. Prüfe die Sprachausgabe-Einstellungen deines Telefons.</string>
     <string name="te_message_voice">🎤 Sprachnachricht</string>
     <string name="te_message_voice_with_text">🎤 %s</string>
     <string name="te_no_messages">Noch keine Nachrichten</string>

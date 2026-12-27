@@ -12,6 +12,8 @@ import java.util.Locale
 import java.util.UUID
 import kotlin.coroutines.resume
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -27,6 +29,11 @@ class ReplySpeaker(private val context: Context) {
 
     companion object {
         private const val ENGINE_START_TIMEOUT_MS = 10_000L
+        private const val SPEECH_START_TIMEOUT_MS = 45_000L
+        private const val SPEECH_MIN_TIMEOUT_MS = 60_000L
+        // several times slower than normal speech, so a slow voice is not cut off
+        private const val SPEECH_TIMEOUT_PER_CHAR_MS = 300L
+        private const val CHUNK_CHARS = 600
 
         // holds the application context only
         @android.annotation.SuppressLint("StaticFieldLeak")
@@ -60,17 +67,29 @@ class ReplySpeaker(private val context: Context) {
         return true
     }
 
+    /** Reads the text; throws when the phone's text-to-speech can't, so the caller can say so. */
     suspend fun speak(text: String) = queue.withLock {
         val clean = plain(text)
         if (clean.isBlank()) return@withLock
-        val engine = engine() ?: error("no text-to-speech engine")
+        if (engine() == null) error("no text-to-speech engine")
         withFocus {
             Cues.play(Cues.Tone.REPLY)
             for (chunk in chunks(clean)) {
                 if (skip) break
-                speakOne(engine, chunk)
+                val spoken = retryOnce(reset = ::dropEngine) {
+                    val engine = engine()
+                    skip || engine != null && speakOne(engine, chunk)
+                }
+                if (!spoken) error("text-to-speech failed")
             }
         }
+    }
+
+    /** A connection to an engine that died or was updated stays broken: the next call makes a new one. */
+    private fun dropEngine() {
+        runCatching { tts?.shutdown() }
+        tts = null
+        ttsReady = null
     }
 
     suspend fun play(file: File, speed: Float = 1f) = queue.withLock {
@@ -116,27 +135,36 @@ class ReplySpeaker(private val context: Context) {
         return t
     }
 
-    private suspend fun speakOne(engine: TextToSpeech, text: String) = suspendCancellableCoroutine { cont ->
+    private suspend fun speakOne(engine: TextToSpeech, text: String): Boolean {
         val id = UUID.randomUUID().toString()
+        val started = CompletableDeferred<Unit>()
+        val done = CompletableDeferred<Boolean>()
         engine.language = guessLocale(text)
         engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            // only the end of the utterance matters
-            override fun onStart(utteranceId: String?) = Unit
+            override fun onStart(utteranceId: String?) {
+                if (utteranceId == id) started.complete(Unit)
+            }
+
             override fun onDone(utteranceId: String?) {
-                if (utteranceId == id && cont.isActive) cont.resume(Unit)
+                if (utteranceId == id) done.complete(true)
             }
 
             @Deprecated("Deprecated in Java")
             override fun onError(utteranceId: String?) {
-                if (utteranceId == id && cont.isActive) cont.resume(Unit)
+                if (utteranceId == id) done.complete(false)
             }
 
             override fun onStop(utteranceId: String?, interrupted: Boolean) {
-                if (utteranceId == id && cont.isActive) cont.resume(Unit)
+                if (utteranceId == id) done.complete(true)
             }
         })
-        if (engine.speak(text, TextToSpeech.QUEUE_ADD, null, id) != TextToSpeech.SUCCESS && cont.isActive) cont.resume(Unit)
-        cont.invokeOnCancellation { engine.stop() }
+        if (engine.speak(text, TextToSpeech.QUEUE_ADD, null, id) != TextToSpeech.SUCCESS) return false
+        try {
+            val total = maxOf(SPEECH_MIN_TIMEOUT_MS, text.length * SPEECH_TIMEOUT_PER_CHAR_MS)
+            return awaitUtterance(started, done, SPEECH_START_TIMEOUT_MS, total)
+        } finally {
+            if (!done.isCompleted) engine.stop()
+        }
     }
 
     private suspend fun withFocus(block: suspend () -> Unit) {
@@ -151,7 +179,7 @@ class ReplySpeaker(private val context: Context) {
     }
 
     private fun chunks(text: String): List<String> {
-        val max = minOf(TextToSpeech.getMaxSpeechInputLength(), 3_000)
+        val max = minOf(TextToSpeech.getMaxSpeechInputLength() - 1, CHUNK_CHARS)
         if (text.length <= max) return listOf(text)
         val out = mutableListOf<String>()
         var rest = text
@@ -164,6 +192,28 @@ class ReplySpeaker(private val context: Context) {
         return out
     }
 }
+
+/** One more try after [reset], for a failure that a fresh start cures. */
+internal suspend fun retryOnce(reset: () -> Unit, attempt: suspend () -> Boolean): Boolean {
+    if (attempt()) return true
+    reset()
+    return attempt()
+}
+
+/**
+ * The engine's report on one utterance. An engine that dies reports nothing, so the wait is limited:
+ * [startMs] for it to begin, [totalMs] for it to end. False when it failed or never answered.
+ */
+internal suspend fun awaitUtterance(started: Deferred<Unit>, done: Deferred<Boolean>, startMs: Long, totalMs: Long): Boolean =
+    withTimeoutOrNull(totalMs) {
+        val answered = withTimeoutOrNull(startMs) {
+            select<Unit> {
+                started.onAwait {}
+                done.onAwait {}
+            }
+        }
+        answered != null && done.await()
+    } ?: false
 
 /** Agent replies are often markdown; read the words, not the markup. */
 internal fun plain(text: String): String = text

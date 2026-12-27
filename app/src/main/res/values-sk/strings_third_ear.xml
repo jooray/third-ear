@@ -211,6 +211,7 @@
     <string name="te_mark_read">Označiť ako prečítané</string>
     <string name="te_play">Prehrať</string>
     <string name="te_read_aloud">Prečítať nahlas</string>
+    <string name="te_read_failed">Správu sa nepodarilo prečítať nahlas. Skontrolujte nastavenia prevodu textu na reč v telefóne.</string>
     <string name="te_message_voice">🎤 Hlasová správa</string>
     <string name="te_message_voice_with_text">🎤 %s</string>
     <string name="te_no_messages">Zatiaľ žiadne správy</string>

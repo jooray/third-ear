@@ -2,7 +2,12 @@ package app.thirdear.whitenoise
 
 import android.content.Context
 import android.util.Log
+import android.widget.Toast
 import java.io.File
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import app.thirdear.R
 import app.thirdear.extensions.config
 import app.thirdear.services.RecorderService
 import app.thirdear.ui.whiteNoiseError
@@ -121,8 +126,9 @@ object WhiteNoise {
         if (history || !decision.notify) return
         MessageNotifier.post(context, m.groupId, decision.offerPlay, decision.offerRead, alert = true)
         if (decision.autoPlayAudio || decision.autoReadText) {
-            play(context, msg, audio = decision.autoPlayAudio, text = decision.autoReadText)
-            markRead(context, m.groupId, listOf(msg.id))
+            if (play(context, msg, audio = decision.autoPlayAudio, text = decision.autoReadText)) {
+                markRead(context, m.groupId, listOf(msg.id))
+            }
         }
     }
 
@@ -130,15 +136,21 @@ object WhiteNoise {
     fun speedFor(context: Context, groupId: String): Float =
         GroupSettingsStore(context).get(groupId).speed ?: context.config.playbackSpeed
 
-    /** Plays one message (from the list, a notification or the car). */
-    suspend fun play(context: Context, m: IncomingMessage, audio: Boolean = true, text: Boolean = true) {
+    /** Plays one message (from the list, a notification or the car); false when it could not be. */
+    suspend fun play(context: Context, m: IncomingMessage, audio: Boolean = true, text: Boolean = true): Boolean {
         val speaker = ReplySpeaker.get(context)
         val speed = speedFor(context, m.groupId)
-        try {
-            if (audio) for (path in m.audio) File(path).takeIf { it.exists() }?.let { speaker.play(it, speed) }
+        val files = if (audio) m.audio.map(::File).filter { it.exists() } else emptyList()
+        return try {
+            for (file in files) speaker.play(file, speed)
             if (text && m.text.isNotBlank()) speaker.speak(m.text)
+            true
+        } catch (e: CancellationException) {
+            throw e
         } catch (t: Throwable) {
             Log.w(TAG, "playback failed: ${t.message}")
+            withContext(Dispatchers.Main) { Toast.makeText(context, R.string.te_read_failed, Toast.LENGTH_LONG).show() }
+            false
         }
     }
 
@@ -146,8 +158,9 @@ object WhiteNoise {
     suspend fun playUnread(context: Context, groupId: String) {
         val settings = GroupSettingsStore(context).get(groupId)
         val unread = IncomingStore(context).unread(groupId).sortedBy { it.at }
-        for (m in unread) play(context, m, audio = true, text = settings.replies == ReplyMode.VOICE_AND_TEXT)
-        markRead(context, groupId, unread.map { it.id })
+        // stops at the first failure: what was not heard stays unread
+        val played = unread.takeWhile { play(context, it, audio = true, text = settings.replies == ReplyMode.VOICE_AND_TEXT) }
+        markRead(context, groupId, played.map { it.id })
     }
 
     /** Marks every unread message of the group read (or of all groups, without one). */

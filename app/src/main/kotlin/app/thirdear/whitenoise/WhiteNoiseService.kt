@@ -128,8 +128,9 @@ class WhiteNoiseService : Service() {
             ACTION_PLAY_MESSAGE -> intent.getStringExtra(EXTRA_MESSAGE)?.let { id ->
                 scope.launch {
                     val m = IncomingStore(this@WhiteNoiseService).get(id) ?: return@launch
-                    WhiteNoise.play(this@WhiteNoiseService, m)
-                    WhiteNoise.markRead(this@WhiteNoiseService, m.groupId, listOf(m.id))
+                    if (WhiteNoise.play(this@WhiteNoiseService, m)) {
+                        WhiteNoise.markRead(this@WhiteNoiseService, m.groupId, listOf(m.id))
+                    }
                 }
             }
         }

@@ -209,6 +209,7 @@
     <string name="te_mark_read">Marcar como leído</string>
     <string name="te_play">Reproducir</string>
     <string name="te_read_aloud">Leer en voz alta</string>
+    <string name="te_read_failed">No se pudo leer el mensaje en voz alta. Revisa los ajustes de síntesis de voz del teléfono.</string>
     <string name="te_message_voice">🎤 Mensaje de voz</string>
     <string name="te_message_voice_with_text">🎤 %s</string>
     <string name="te_no_messages">Aún no hay mensajes</string>
